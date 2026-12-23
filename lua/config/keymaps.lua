@@ -9,7 +9,8 @@ map({ 'i', 'x' }, '<C-s>', '<Esc><Cmd>update | redraw<CR>', { desc = 'Save and g
 map({ 'n', 'v' }, '<Leader>qq', '<Cmd>qa<CR>', { desc = 'Quit All' })
 
 map('x', 'Y', '"+y', { desc = 'Copy to system clipboard' })
-map('n', 'gp', '"+p', { desc = 'Paste from system clipboard' })
+map('n', 'gp', '"+p', { desc = 'Paste after cursor from system clipboard' })
+map('n', 'gP', '"+P', { desc = 'Paste before cursor from system clipboard' })
 map('x', 'gp', '"+P', { desc = 'Paste from system clipboard' })
 
 map('n', '<Leader>rc', '<Cmd>e $MYVIMRC<CR>', { desc = 'Edit Configuration' })
@@ -78,6 +79,27 @@ map('n', '<Leader><Tab>]', '<Cmd>tabnext<CR>', { desc = 'Next Tab' })
 map('n', '<Leader><Tab>c', '<Cmd>tabclose<CR>', { desc = 'close Tab' })
 map('n', '<Leader><Tab>[', '<Cmd>tabprevious<CR>', { desc = 'Previous Tab' })
 
+-- Clear search and stop snippet on escape
+map({ 'i', 'n', 's' }, '<Esc>', function()
+  if vim.fn.mode(1) == 'n' then
+    vim.api.nvim_buf_clear_namespace(0, vim.api.nvim_create_namespace('nvim.multicursor'), 0, -1)
+  end
+  if vim.v.hlsearch == 1 then
+    vim.v.hlsearch = 0
+  end
+  if vim.snippet then
+    pcall(vim.snippet.stop)
+  end
+  return '<Esc>'
+end, { expr = true, desc = 'Escape and Clear hlsearch' })
+
+-- Clear search, diff update and redraw
+map(
+  'n',
+  '<Leader>ur',
+  '<Cmd>nohlsearch<Bar>diffupdate<Bar>normal! <C-L><CR>',
+  { desc = 'Redraw / Clear hlsearch / Diff Update' }
+)
 -- https://github.com/mhinz/vim-galore#saner-behavior-of-n-and-n
 map('n', 'n', "'Nn'[v:searchforward].'zv'", { expr = true, desc = 'Next search result' })
 map('x', 'n', "'Nn'[v:searchforward]", { expr = true, desc = 'Next search result' })

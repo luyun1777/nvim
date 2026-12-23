@@ -35,7 +35,6 @@ o.grepformat = '%f:%l:%c:%m'
 o.guicursor =
   'n-v:block-nCursor,i-c-ci-t:ver20-iCursor-blinkwait200-blinkoff200-blinkon200,r-cr-o:hor20-Cursor-blinkwait200-blinkoff200-blinkon200'
 o.guifont = 'FiraCode Nerd Font Mono,LXGW WenKai Mono:h16'
-o.hlsearch = false
 o.ignorecase = true -- Ignore case when searching (use `\C` to force not doing that)
 o.inccommand = 'nosplit' -- preview incremental substitute
 o.jumpoptions = 'view'
