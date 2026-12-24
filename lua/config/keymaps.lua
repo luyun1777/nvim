@@ -160,7 +160,8 @@ local diagnostic_goto = function(next, severity)
   end
 end
 map('n', '<Leader>cd', vim.diagnostic.open_float, { desc = 'Line Diagnostics' })
-map('n', '<Leader>e', vim.diagnostic.setloclist, { desc = 'Diagnostic list' })
+map('n', '<Leader>xx', vim.diagnostic.setqflist, { desc = 'Diagnostic qflist' })
+map('n', '<Leader>xX', vim.diagnostic.setloclist, { desc = 'Diagnostic loclist' })
 map('n', ']d', diagnostic_goto(true), { desc = 'Next Diagnostic' })
 map('n', '[d', diagnostic_goto(false), { desc = 'Prev Diagnostic' })
 map('n', ']e', diagnostic_goto(true, 'ERROR'), { desc = 'Next Error' })

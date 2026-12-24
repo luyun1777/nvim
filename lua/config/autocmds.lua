@@ -160,3 +160,11 @@ vim.api.nvim_create_autocmd({ 'BufWritePre' }, {
     vim.fn.mkdir(vim.fn.fnamemodify(file, ':p:h'), 'p')
   end,
 })
+
+-- Remap <CR> to itself in the quickfix window to fix `flash.nvim` Treesitter Incremental Selection
+vim.api.nvim_create_autocmd('FileType', {
+  pattern = 'qf',
+  callback = function()
+    vim.keymap.set('n', '<CR>', '<CR>', { buffer = true, silent = true })
+  end,
+})
