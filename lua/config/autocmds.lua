@@ -2,6 +2,34 @@ local function augroup(name)
   return vim.api.nvim_create_augroup('lazy_' .. name, { clear = true })
 end
 
+vim.api.nvim_create_autocmd('FileType', {
+  -- NOTE: Restart required after installing or uninstalling parser
+  -- set fold: `treesitter` -> `indent`
+  group = augroup('treesitter'),
+  callback = function(ev)
+    local buf = ev.buf
+    local wins = vim.fn.win_findbuf(buf)
+
+    if ev.match == '' or vim.bo[buf].buftype == 'nofile' or not vim.treesitter.get_parser(buf) then
+      for _, win in ipairs(wins) do
+        vim.wo[win].foldmethod = 'indent'
+      end
+      return
+    end
+
+    pcall(vim.treesitter.start, buf)
+    for _, win in ipairs(wins) do
+      vim.wo[win].foldmethod = 'expr'
+      vim.wo[win].foldexpr = 'v:lua.vim.treesitter.foldexpr()'
+    end
+
+    local ok, ts = pcall(require, 'nvim-treesitter')
+    if ok and ts.indentexpr then
+      vim.bo[buf].indentexpr = 'v:lua.require("nvim-treesitter").indentexpr()'
+    end
+  end,
+})
+
 vim.api.nvim_create_autocmd({ 'LspAttach', 'BufFilePost', 'DirChanged', 'BufEnter' }, {
   group = augroup('root_cache'),
   callback = function(ev)

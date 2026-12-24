@@ -114,15 +114,16 @@ vim.api.nvim_create_autocmd('BufWritePre', {
 
 local has_snacks, _ = pcall(require, 'snacks')
 if not has_snacks then
-  if vim.fn.has('nvim-0.12') == 1 then
-    vim.keymap.set('n', '<Leader>cl', '<Cmd>checkhealth vim.lsp<CR>', { desc = 'Lsp Info' })
-  else
-    vim.keymap.set('n', '<Leader>cl', '<Cmd>LspInfo<CR>', { desc = 'Lsp Info' })
-  end
+  vim.keymap.set(
+    'n',
+    '<Leader>cl',
+    vim.fn.has('nvim-0.12') == 1 and '<Cmd>checkhealth vim.lsp<CR>' or '<Cmd>LspInfo<CR>',
+    { desc = 'Lsp Info' }
+  )
 end
 -- Use LspAttach autocommand to only map the following keys after the language server attaches to the current buffer
 vim.api.nvim_create_autocmd('LspAttach', {
-  group = vim.api.nvim_create_augroup('lsp_keymaps', { clear = true }),
+  group = vim.api.nvim_create_augroup('lsp_attach', { clear = true }),
   callback = function(ev)
     local client = vim.lsp.get_client_by_id(ev.data.client_id)
     if client == nil then
@@ -188,5 +189,36 @@ vim.api.nvim_create_autocmd('LspAttach', {
     map('n', '<Leader>wl', function()
       print(vim.inspect(vim.lsp.buf.list_workspace_folders()))
     end, { desc = 'List workspace folders' })
+  end,
+})
+
+vim.api.nvim_create_autocmd('LspDetach', {
+  group = vim.api.nvim_create_augroup('lsp_detach', { clear = true }),
+  callback = function(ev)
+    local bufnr = ev.buf
+    local client = vim.lsp.get_client_by_id(ev.data.client_id)
+    if not client or not client:supports_method('textDocument/foldingRange', bufnr) then
+      return
+    end
+
+    for _, c in ipairs(vim.lsp.get_clients({ bufnr = bufnr })) do
+      if c.id ~= ev.data.client_id and c:supports_method('textDocument/foldingRange', bufnr) then
+        return -- another folding-capable client remains; leave options alone
+      end
+    end
+
+    local wins = vim.fn.win_findbuf(bufnr)
+    if not vim.treesitter.get_parser(bufnr) then
+      for _, win in ipairs(wins) do
+        vim.wo[win].foldmethod = 'indent'
+      end
+      return
+    end
+    for _, win in ipairs(wins) do
+      if vim.wo[win].foldexpr:find('vim%.lsp%.foldexpr') then
+        vim.wo[win].foldmethod = 'expr'
+        vim.wo[win].foldexpr = 'v:lua.vim.treesitter.foldexpr()'
+      end
+    end
   end,
 })

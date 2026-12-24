@@ -79,17 +79,6 @@ return {
       },
     },
   },
-  -- Better fold
-  {
-    'kevinhwang91/nvim-ufo',
-    dependencies = { 'kevinhwang91/promise-async' },
-    event = { 'BufRead', 'BufNewFile' },
-    opts = {
-      provider_selector = function(_, filetype, buftype)
-        return (filetype == '' or buftype == 'nofile') and 'indent' or { 'treesitter', 'indent' }
-      end,
-    },
-  },
 
   -- Better surrounding
   {

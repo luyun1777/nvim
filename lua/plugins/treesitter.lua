@@ -28,24 +28,13 @@ return {
       }
 
       local TS = require('nvim-treesitter')
-      local installed = TS.get_installed()
+      local installed = TS.get_installed('parsers')
       local to_install = vim.tbl_filter(function(lang)
         return not vim.tbl_contains(installed, lang)
       end, ensure_installed)
       if #to_install > 0 then
         TS.install(to_install)
-        vim.list_extend(installed, to_install)
       end
-
-      vim.api.nvim_create_autocmd('FileType', {
-        pattern = installed,
-        callback = function(ev)
-          vim.treesitter.start(ev.buf)
-          vim.wo[0].foldmethod = 'expr'
-          vim.wo[0].foldexpr = 'v:lua.vim.treesitter.foldexpr()'
-          vim.bo[ev.buf].indentexpr = 'v:lua.require("nvim-treesitter").indentexpr()'
-        end,
-      })
     end,
   },
   {
