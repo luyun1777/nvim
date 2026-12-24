@@ -181,7 +181,7 @@ local Util = require('util')
 -- toggle options
 -- stylua: ignore start
 map('n', '<Leader>ub', function() Util.toggle('background', { 'light', 'dark' }) end, { desc = 'Toggle Background' })
-map('n', '<Leader>uc', function() Util.toggle('conceallevel', { 0, vim.o.conceallevel > 0 and vim.o.conceallevel or 2 }) end, { desc = 'Toggle Background' })
+map('n', '<Leader>uc', function() Util.toggle('conceallevel', { 0, vim.o.conceallevel > 0 and vim.o.conceallevel or 2 }) end, { desc = 'Toggle conceallevel' })
 map('n', '<Leader>ul', function() Util.toggle.number() end, { desc = 'Toggle Line Numbers' })
 map('n', '<Leader>uL', function() Util.toggle('relativenumber') end, { desc = 'Toggle Relative Line Numbers' })
 map('n', '<Leader>us', function() Util.toggle('spell') end, { desc = 'Toggle Spelling' })

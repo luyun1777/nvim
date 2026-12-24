@@ -1,5 +1,5 @@
 ---@class util.toggle
----@overload fun(option: string, silent?: boolean, values?: table): any
+---@overload fun(option: string, values?: table, silent?: boolean): any
 local M = setmetatable({}, {
   __call = function(m, ...)
     return m.option(...)
