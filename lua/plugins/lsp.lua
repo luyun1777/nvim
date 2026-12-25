@@ -54,10 +54,12 @@ return {
     cmd = 'LazyDev',
     opts = {
       library = {
-        { path = '${3rd}/luv/library', words = { 'vim%.uv' } },
+        -- { path = 'lazy.nvim' },
+        -- Load LuaLS's bundled luv types when `vim.uv` is found (Neovim < 0.12).
+        { path = '${lua_ls}/luv/library', words = { 'vim%.uv' } },
         { path = 'snacks.nvim', words = { 'Snacks' } },
-        { path = 'lazy.nvim', words = { 'LazyVim' } },
-        { path = 'nvim-lspconfig', words = { 'lspconfig.settings' } },
+        -- Load nvim-lspconfig's generated types for `lspconfig.settings.*` annotations.
+        { path = 'nvim-lspconfig/lua/lspconfig/types/lsp', words = { 'lspconfig%.settings%.' } },
       },
     },
   },

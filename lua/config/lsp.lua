@@ -89,8 +89,8 @@ capabilities = vim.tbl_deep_extend('force', capabilities, {
 -- Set default capabilities for all LSP servers
 vim.lsp.config('*', { capabilities = capabilities })
 
-vim.lsp.enable({ 'clangd', 'lua_ls', 'rust_analyzer', 'ty' })
--- vim.lsp.enable('emmylua_ls')
+vim.lsp.enable({ 'clangd', 'emmylua_ls', 'rust_analyzer', 'ty' })
+-- vim.lsp.enable('lua_ls')
 
 local format_group = vim.api.nvim_create_augroup('lsp_autoformat', { clear = true })
 vim.api.nvim_create_autocmd('BufWritePre', {
